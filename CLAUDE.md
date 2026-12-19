@@ -15,6 +15,13 @@
 | `docs/` | ドキュメントのみの変更 | `docs/claude-rule` |
 
 - 概要部分は英小文字とハイフンで簡潔に書く。
+- ブランチを作成する前に、`main` が最新になっていることを確認する。`main` に切り替えて `git pull origin main` を実行してから、そこからブランチを切る。
+
+```sh
+git switch main
+git pull origin main
+git switch -c fix/header-layout
+```
 
 ## 2. コミット・push
 
@@ -27,6 +34,8 @@
   - `refactor:` 動作を変えない整理
   - `chore:` その他の雑務
   - 例: `feat: add works section to top page`
+- 一度に複数の指示を受けた場合、コミットするときは指示ごとに分けて、それぞれのコミットメッセージでコミットする。
+  - 例: 「1. ロード画面の修正」「2. CLAUDE.md への追記」を指示されたら、`fix: ...` と `docs: ...` の 2 つのコミットに分ける。
 - **push は行わない。** push はユーザー自身が行う。
 
 ## 3. サイトについて

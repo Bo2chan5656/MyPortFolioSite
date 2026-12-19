@@ -7,6 +7,8 @@ body {
   overflow-x: hidden;
   margin: 0 0;
   padding: 0 0;
+  /* 背景画像（約3MB）が届くまでの下地。画像の平均色に合わせている */
+  background-color: #222222;
   background-image: url("./assets/images/background.PNG");
 }
 ul {
@@ -25,6 +27,8 @@ a {
     z-index: 9999; /* 他の要素より一番手前に表示 */
     width: 100vw;
     height: 100vh;
+    /* 画像が届く前でも下のページが透けないよう、不透明な色を先に敷く */
+    background-color: #222222;
     background-image: url('./assets/images/background.PNG'); /* パスに注意 */
     background-size: cover;
     background-position: center;

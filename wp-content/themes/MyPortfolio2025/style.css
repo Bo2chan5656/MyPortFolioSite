@@ -347,3 +347,335 @@ h1 {
     font-size: 20px;
   }
 }
+
+/* ============================================
+   レザーパーツ（ステッチ入りのタグ・ボタン）
+   ============================================ */
+/* skills: AIの用途タグ */
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 0;
+}
+.skill-tags li {
+  position: relative;
+  padding: 5px 14px;
+  font-family: 'Kaisei Opti', serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #F8F5E3;
+  background-color: #1c1c1c;
+  background-image: url("./assets/images/background.PNG");
+  border-radius: 4px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+}
+.skill-tags li::before {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border: 1px dashed rgba(248, 245, 227, 0.5);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+/* クリーム色の面に置くレザーボタン */
+.leather-btn {
+  position: relative;
+  display: inline-block;
+  padding: 16px 48px;
+  font-family: 'Cardo', serif;
+  font-style: italic;
+  font-size: 24px;
+  color: #F8F5E3;
+  background-color: #1c1c1c;
+  background-image: url("./assets/images/background.PNG");
+  border-radius: 6px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.leather-btn::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 1px dashed rgba(248, 245, 227, 0.55);
+  border-radius: 3px;
+  pointer-events: none;
+}
+.leather-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+}
+
+/* レザーの面に置くステッチ枠のボタン */
+.stitch-btn {
+  position: relative;
+  display: inline-block;
+  padding: 14px 40px;
+  font-family: 'Cardo', serif;
+  font-style: italic;
+  font-size: 22px;
+  color: #F8F5E3;
+  border: 2px solid #F8F5E3;
+  border-radius: 6px;
+  transition: background-color 0.3s ease;
+}
+.stitch-btn::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border: 1px dashed rgba(248, 245, 227, 0.5);
+  border-radius: 3px;
+  pointer-events: none;
+}
+.stitch-btn:hover {
+  background-color: rgba(248, 245, 227, 0.08);
+}
+
+.btn-arrow {
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+.leather-btn .btn-arrow {
+  margin-left: 6px;
+}
+.stitch-btn .btn-arrow {
+  margin-right: 6px;
+}
+.leather-btn:hover .btn-arrow {
+  transform: translateX(4px);
+}
+.stitch-btn:hover .btn-arrow {
+  transform: translateX(-4px);
+}
+
+/* index: about の詳細ページへの導線 */
+.about-more {
+  margin-top: 48px;
+  text-align: center;
+}
+
+/* ============================================
+   about/index.html（History）
+   ============================================ */
+.page-title {
+  padding: 140px 0 100px;
+  text-align: center;
+  font-family: 'Cardo', serif;
+  font-style: italic;
+}
+.page-lead {
+  margin: 16px 0 0;
+  font-family: 'Kaisei Opti', serif;
+  font-size: 20px;
+  letter-spacing: 0.2em;
+  color: #F8F5E3;
+}
+.history {
+  padding: 75px 10%;
+  background-color: #F8F5E3;
+}
+
+/* タイムライン: 縦のステッチ線 + ゴールドの鋲 + レザーのカード */
+.timeline {
+  --date-w: 170px;
+  --rivet: 18px;
+  --gap: 24px;
+  position: relative;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  left: calc(var(--date-w) + var(--gap) + var(--rivet) / 2 - 1px);
+  width: 2px;
+  background-image: repeating-linear-gradient(
+    180deg,
+    #2b2b2b,
+    #2b2b2b 10px,
+    transparent 10px,
+    transparent 16px
+  );
+}
+.timeline-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--date-w) var(--rivet) 1fr;
+  column-gap: var(--gap);
+  align-items: start;
+  margin-bottom: 32px;
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.timeline-item:last-child {
+  margin-bottom: 0;
+}
+.timeline-item.is-hidden {
+  opacity: 0;
+  transform: translateY(24px);
+}
+.timeline-date {
+  padding-top: 18px;
+  text-align: right;
+  font-family: 'Cardo', serif;
+  font-style: italic;
+  font-size: 20px;
+  line-height: 1.4;
+  color: #2b2b2b;
+}
+.timeline-rivet {
+  position: relative;
+  z-index: 1;
+  width: var(--rivet);
+  height: var(--rivet);
+  margin-top: 23px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #FFF9E6 0%, #D0A900 55%, #8C7000 100%);
+  box-shadow: 0 0 0 4px #F8F5E3, 0 1px 3px 4px rgba(0, 0, 0, 0.2);
+}
+.timeline-card {
+  position: relative;
+  padding: 20px 28px 22px;
+  color: #F8F5E3;
+  background-color: #1c1c1c;
+  background-image: url("./assets/images/background.PNG");
+  border-radius: 8px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+}
+.timeline-card::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 1px dashed rgba(248, 245, 227, 0.45);
+  border-radius: 4px;
+  pointer-events: none;
+}
+.timeline-tag {
+  display: inline-block;
+  font-family: 'Cardo', serif;
+  font-style: italic;
+  font-size: 16px;
+  letter-spacing: 0.04em;
+  background: linear-gradient(90deg, #FFF9E6, #D0A900);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.timeline-title {
+  margin: 4px 0 0;
+  font-family: 'Kaisei Opti', serif;
+  font-size: 20px;
+  line-height: 1.6;
+}
+.timeline-detail {
+  margin: 6px 0 0;
+  font-family: 'Kaisei Opti', serif;
+  font-size: 16px;
+  line-height: 1.7;
+  color: #cfc9b6;
+}
+.timeline-awards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 0;
+}
+.timeline-awards li {
+  padding: 3px 12px;
+  font-family: 'Kaisei Opti', serif;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #E8C95A;
+  border: 1px solid rgba(208, 169, 0, 0.7);
+  border-radius: 999px;
+}
+.timeline-awards li::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background-color: #D0A900;
+  vertical-align: middle;
+}
+.page-back {
+  padding: 75px 10%;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .timeline-item {
+    transition: none;
+  }
+}
+@media screen and (max-width: 700px) {
+  .timeline {
+    --rivet: 16px;
+    --gap: 16px;
+  }
+  .timeline::before {
+    top: 6px;
+    left: calc(var(--rivet) / 2 - 1px);
+  }
+  .timeline-item {
+    grid-template-columns: var(--rivet) 1fr;
+    row-gap: 6px;
+  }
+  .timeline-date {
+    grid-column: 2;
+    grid-row: 1;
+    padding-top: 0;
+    text-align: left;
+    font-size: 18px;
+  }
+  .timeline-rivet {
+    grid-column: 1;
+    grid-row: 1;
+    margin-top: 5px;
+  }
+  .timeline-card {
+    grid-column: 2;
+    grid-row: 2;
+    padding: 16px 20px 18px;
+  }
+}
+@media screen and (max-width: 520px) {
+  .skill-tags li {
+    font-size: 12px;
+  }
+  .about-more {
+    margin-top: 32px;
+  }
+  .leather-btn {
+    padding: 12px 32px;
+    font-size: 18px;
+  }
+  .stitch-btn {
+    padding: 12px 28px;
+    font-size: 18px;
+  }
+  .page-title {
+    padding: 100px 0 60px;
+  }
+  .page-lead {
+    font-size: 16px;
+  }
+  .history,
+  .page-back {
+    padding: 35px 10%;
+  }
+  .timeline-title {
+    font-size: 17px;
+  }
+  .timeline-detail {
+    font-size: 14px;
+  }
+  .timeline-awards li {
+    font-size: 12px;
+  }
+}
